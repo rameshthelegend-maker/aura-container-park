@@ -955,7 +955,6 @@
       <a href="#project">Project</a>
       <a href="#products">Products</a>
       <a href="#location">Location</a>
-      <a href="#contact">Contact</a>
     </nav>
     <a href="#contact" class="nav-cta">Contact →</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle"><span class="bars"></span></button>
@@ -1470,12 +1469,16 @@
         <dl>
           <div><dt>Corp. Office</dt><dd>#9, 22nd Cross Street<br/>Besant Nagar, Chennai 600090</dd></div>
           <div><dt>Factory</dt><dd>Thoothukudi, Tamil Nadu</dd></div>
-          <div><dt>Email</dt><dd><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="660509081207051226071314071607140d480509">[email&#160;protected]</a></dd></div>
+          <div><dt>Email</dt><dd><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6c0f0302180d0f182c0d191e0d1c0d1e07420f03">[email&#160;protected]</a></dd></div>
         </dl>
       </div>
       <div class="form">
         <div class="label">— Enquiry Form</div>
-        <form id="contactForm" novalidate style="margin-top: 16px;">
+        <form id="contactForm" action="https://formsubmit.co/rameshthelegend@gmail.com" method="POST" style="margin-top: 16px;">
+          <input type="hidden" name="_subject" value="New enquiry — Aura Container Park" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value="https://aurapark.co/?sent=1" />
           <div class="form-grid">
             <div class="field"><label for="name">Name *</label><input id="name" name="name" type="text" autocomplete="name" required /></div>
             <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" /></div>
@@ -1577,7 +1580,7 @@
         <h5>Contact</h5>
         <ul>
           <li>Besant Nagar, Chennai</li>
-          <li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="066569687267657246677374677667746d286569">[email&#160;protected]</a></li>
+          <li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c0a3afaeb4a1a3b480a1b5b2a1b0a1b2abeea3af">[email&#160;protected]</a></li>
         </ul>
       </div>
     </div>
@@ -1658,7 +1661,6 @@
   const form = document.getElementById('contactForm');
   if (form){
     form.addEventListener('submit', (e) => {
-      e.preventDefault();
       let valid = true;
       ['name','email','message'].forEach(id => {
         const f = document.getElementById(id);
@@ -1668,11 +1670,8 @@
         if (!ok){ wrap.classList.add('error'); valid = false; }
         else { wrap.classList.remove('error'); }
       });
-      if (!valid) return;
-      const success = document.getElementById('formSuccess');
-      success.classList.add('show');
-      form.reset();
-      setTimeout(() => success.classList.remove('show'), 4000);
+      if (!valid){ e.preventDefault(); return; }
+      // Allow native submit to FormSubmit.co
     });
     form.querySelectorAll('input,textarea').forEach(el => {
       el.addEventListener('input', () => el.closest('.field').classList.remove('error'));
